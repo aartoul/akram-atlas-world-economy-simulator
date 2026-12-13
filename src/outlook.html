@@ -1,0 +1,34 @@
+<section id="outlook" hidden aria-label="Long-term scenario comparison">
+  <div class="ot-phone">
+    <button id="otBack">← Globe</button><strong>Long term</strong><button id="otHelp">Method</button>
+  </div>
+  <div class="ot-tools">
+    <div id="otMetrics" role="group" aria-label="Compare a measure"></div>
+    <div class="ot-controls"><button id="otPlay">▶ Play years</button><button id="otEnd">2038 →</button></div>
+  </div>
+  <div class="ot-main">
+    <div class="ot-detail">
+      <div id="otSeries" class="ot-mono"></div>
+      <div class="ot-number" aria-live="polite">
+        <strong id="otValue"></strong><span id="otDiff"></span><span id="otBase"></span>
+      </div>
+      <div id="otLegend"></div>
+      <svg
+        id="otPlot"
+        viewBox="0 0 668 247"
+        role="slider"
+        tabindex="0"
+        aria-label="Year on the comparison chart"
+        aria-valuemin="2027"
+        aria-valuemax="2038"
+      ></svg>
+      <div class="ot-summary"><strong id="otTotal"></strong><span id="otInsight"></span></div>
+    </div>
+    <div class="ot-comparison">
+      <div class="ot-head ot-mono">
+        <span>Scenario</span><span id="otYear"></span><span id="otScale"></span><span>Vs base</span>
+      </div>
+      <div id="otRows" role="group" aria-label="Select a scenario"></div>
+    </div>
+  </div>
+</section>

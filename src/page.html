@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#03070e">
+  <title>Akram’s Atlas · World Economy Simulator</title>
+  <meta name="description" content="How does an AI boom change what one SanDisk share is worth? Follow 11 economic scenarios to 2038 or run your own, directly in your browser.">
+  <meta property="og:title" content="Akram’s Atlas · World Economy Simulator">
+  <meta property="og:description" content="Replay 2008 during an AI boom. Follow the effects from seven economies to one share of SanDisk.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aartoul.github.io/akram-atlas-world-economy-simulator/">
+  <meta property="og:image" content="https://aartoul.github.io/akram-atlas-world-economy-simulator/preview.png">
+  <meta property="og:image:alt" content="A glowing globe and a question about the value of one SanDisk share.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23061020'/%3E%3Cpath d='M20 1L24 16 39 20 24 24 20 39 16 24 1 20 16 16Z' fill='%2366e5ff'/%3E%3Cpath d='M7 7L20 16 33 7 24 20 33 33 20 24 7 33 16 20Z' fill='white'/%3E%3C/svg%3E">
+  <style>
+    @font-face{font-family:Inter;src:url(data:font/woff2;base64,__INTER__) format("woff2");font-weight:100 900}
+    @font-face{font-family:Plex;src:url(data:font/woff2;base64,__PLEX__) format("woff2");font-weight:500}
+__STYLES__
+  </style>
+</head>
+<body>
+  <noscript>Enable JavaScript to use the simulator. All calculations run on your device.</noscript>
+  <div id="stage">
+    <canvas id="screen" width="1920" height="1080" aria-label="Interactive world economy model. L compares scenarios, K opens key moments, M mixes inputs, and I opens the method."></canvas>
+__PANELS__
+  </div>
+  __DIALOGS__
+  <script>
+    "use strict";
+    const $ = id => document.getElementById(id);
+    __DATA__
+__CODE__
+  </script>
+  <script id="wasm" type="application/octet-stream">__WASM__</script>
+  <!--
+__FONT_LICENSES__
+  -->
+</body>
+</html>

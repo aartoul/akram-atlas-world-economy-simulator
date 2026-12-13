@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+test-results/
+__pycache__/
+.env
+.env.*
+*.zip
+*.log
+*.mp4
+*.pdf
+*.tgz
+*.key
+*.pem
+*.local

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+docs/index.html linguist-generated=true
+data/*.json linguist-generated=true
+*.jpg binary
+*.png binary
+*.wasm binary
+*.woff2 binary

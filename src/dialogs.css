@@ -1,0 +1,158 @@
+dialog {
+  background: #171a1e;
+  color: #f4f3ee;
+  border: 1px solid #484c50;
+  border-radius: 20px;
+  padding: 0;
+  width: min(93vw, 660px);
+  max-height: 91svh;
+  box-shadow: 0 28px 130px #000a;
+}
+dialog::backdrop {
+  background: #000a;
+  backdrop-filter: blur(8px);
+}
+.pad {
+  padding: clamp(18px, 4vw, 32px);
+}
+h2 {
+  font-size: 1.65em;
+  margin: 0;
+  letter-spacing: -0.04em;
+}
+h3 {
+  margin: 1.45em 0 0.28em;
+  font-size: 1.05em;
+}
+p {
+  line-height: 1.5;
+  color: #bdc3c9;
+  margin: 0.55em 0;
+}
+dialog button {
+  font-size: 0.95em;
+}
+.close {
+  font-size: 1.4em;
+  width: 1.6em;
+  height: 1.6em;
+  text-align: center;
+  color: #b7bec6;
+  background: #2c3034;
+  border-radius: 50%;
+}
+.field {
+  display: grid;
+  gap: 0.6em;
+  font-weight: 530;
+  margin: 1.18em 0;
+}
+select {
+  background: #25292d;
+  border: 1px solid #474c51;
+  border-radius: 8px;
+  padding: 0.64em;
+  width: 100%;
+}
+.field output {
+  font-family: var(--mono);
+  color: var(--green);
+}
+input[type='range'] {
+  width: 100%;
+  accent-color: var(--green);
+  margin: 0.3em 0;
+}
+.break {
+  border-top: 1px solid #3a3e42;
+  padding-top: 1em;
+  margin-top: 1.2em;
+}
+.progress {
+  width: 100%;
+  background: #34383c;
+  border-radius: 15px;
+  height: 6px;
+  margin: 1.2em 0;
+  overflow: hidden;
+}
+.progress i {
+  display: block;
+  background: var(--green);
+  height: 100%;
+  width: 0%;
+}
+#status {
+  font-size: 0.9em;
+  min-height: 2.8em;
+}
+fieldset {
+  margin: 0;
+  border: none;
+  padding: 0;
+  min-width: 0;
+}
+small {
+  font-size: 0.85em;
+  color: #b0b6bb;
+  line-height: 1.47;
+}
+.announce {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.mobileonly {
+  display: none;
+}
+#mixer {
+  width: min(94vw, 680px);
+  max-height: 96svh;
+}
+#mixer .pad {
+  padding: clamp(14px, 3.3svh, 30px);
+}
+#mixer .field {
+  margin: clamp(9px, 1.8svh, 20px) 0;
+  gap: 0.44em;
+}
+#mixer .progress {
+  margin: 1em 0 0.6em;
+}
+#mixer #status {
+  min-height: 2.3em;
+}
+@media (max-height: 825px) {
+  #mixer {
+    font-size: 15px;
+  }
+  #mixer .field {
+    gap: 0.31em;
+    margin: 1.5svh 0;
+  }
+  #mixer .pad {
+    padding: 2.65svh 23px;
+  }
+  #mixer select {
+    padding: 0.5em;
+  }
+  #mixer #status {
+    min-height: 1.7em;
+  }
+  #mixer p {
+    margin: 0.45em 0;
+  }
+}
+@media (max-height: 690px) and (min-width: 680px) {
+  #mixer {
+    font-size: 14px;
+  }
+  #mixer .field {
+    margin: 1.2svh 0;
+  }
+  #mixer input[type='range'] {
+    margin: 0;
+  }
+}

@@ -1,0 +1,441 @@
+#outlook {
+  position: absolute;
+  inset: 10.95% 3.12% 23.55%;
+  --cyan: #69e3ff;
+  --faint: #9cafc5;
+  --pos: #68ebbf;
+  --neg: #ff876f;
+  --line: #263446;
+  display: flex;
+  flex-direction: column;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+#outlook[hidden],
+#stage:is(.watch, .inMoments) #outlook,
+#outlook .ot-phone {
+  display: none;
+}
+#outlook button {
+  font-size: 1.075cqw;
+  letter-spacing: -0.018em;
+  white-space: nowrap;
+  font-weight: 540;
+  padding: 0;
+}
+.ot-tools,
+.ot-controls,
+#otMetrics,
+.ot-number,
+#otLegend,
+#otLegend span {
+  display: flex;
+  align-items: center;
+}
+.ot-tools {
+  justify-content: space-between;
+  padding: 1.22cqw 0;
+  gap: 1.5cqw;
+  border-bottom: 1px solid var(--line);
+}
+#otMetrics,
+.ot-controls {
+  gap: 0.49cqw;
+}
+#outlook .ot-tools button {
+  height: 2.66cqw;
+  padding: 0 1.05cqw;
+  border-radius: 0.56cqw;
+  border: 1px solid #293c50;
+  background: #0c1726;
+  color: #c7d5e6;
+}
+#outlook .ot-tools button[aria-pressed='true'] {
+  background: #dff6ff;
+  color: #091422;
+  border-color: #dff6ff;
+}
+#outlook .ot-tools button:not([aria-pressed='true']):not(:disabled):hover {
+  color: var(--cyan);
+  border-color: #49768c;
+}
+#outlook .ot-controls button {
+  background: transparent;
+  color: var(--cyan);
+  border-color: #2b5065;
+}
+#outlook .ot-controls button:disabled {
+  color: #8696ab;
+  border-color: var(--line);
+  cursor: default;
+}
+#outlook #otPlay {
+  min-width: 8.95cqw;
+}
+.ot-main {
+  display: grid;
+  grid-template-columns: 44.7% minmax(0, 1fr);
+  gap: 3.7cqw;
+  flex: 1;
+  min-height: 0;
+  padding-top: 1.31cqw;
+}
+.ot-detail {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ot-mono {
+  font: 500 0.91cqw Plex;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+#otSeries {
+  line-height: 1.52cqw;
+  color: var(--cyan);
+}
+.ot-number {
+  gap: 1cqw;
+  white-space: nowrap;
+  margin: 0.24cqw 0 0.44cqw;
+  line-height: 4.38cqw;
+}
+#otValue {
+  font-size: 3.67cqw;
+  font-weight: 600;
+  letter-spacing: -0.066em;
+}
+#otDiff {
+  font-size: 1.47cqw;
+  letter-spacing: -0.045em;
+  font-weight: 590;
+}
+#otBase {
+  font-size: 1.105cqw;
+  color: #b7c7da;
+  letter-spacing: -0.015em;
+}
+#otLegend {
+  font-size: 1.02cqw;
+  height: 1.8cqw;
+  gap: 1.7cqw;
+  color: #e3edf7;
+  letter-spacing: -0.007em;
+}
+#otLegend span {
+  gap: 0.53cqw;
+}
+#otLegend i {
+  width: 1.68cqw;
+  border-top: solid 0.185cqw var(--cyan);
+}
+#otLegend .ot-base {
+  border: dashed #afc0d3;
+  border-width: 0.15cqw 0 0;
+}
+#otPlot {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  margin-top: 0.48cqw;
+  cursor: crosshair;
+  touch-action: pan-y;
+  overflow: visible;
+  font: 500 15px Plex;
+  letter-spacing: 0;
+}
+#otPlot:focus-visible {
+  outline: 1px solid var(--cyan);
+}
+.ot-summary {
+  border-top: 1px solid var(--line);
+  padding-top: 0.9cqw;
+  display: grid;
+  gap: 0.3cqw;
+  margin-top: auto;
+}
+#otTotal {
+  font-size: 1.32cqw;
+  font-weight: 550;
+  line-height: 1.65cqw;
+  letter-spacing: -0.034em;
+}
+#otInsight {
+  font-size: 1.05cqw;
+  font-weight: 425;
+  line-height: 1.48cqw;
+  letter-spacing: -0.01em;
+  color: #b7c7da;
+}
+.ot-comparison {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.ot-comparison:before {
+  content: '';
+  position: absolute;
+  left: -1.82cqw;
+  inset-block: 0;
+  width: 1px;
+  background: var(--line);
+}
+.ot-head,
+#otRows button {
+  display: grid;
+  grid-template-columns: 25% 16.5% 39.5% 19%;
+  align-items: center;
+  text-align: right;
+}
+.ot-head {
+  height: 1.9cqw;
+  flex: none;
+  padding: 0 0.77cqw 0.65cqw;
+  border-bottom: 1px solid var(--line);
+}
+.ot-head span:first-child,
+#otRows button span:first-child {
+  text-align: left;
+}
+#otScale {
+  text-align: center;
+  letter-spacing: 0.025em;
+  font-size: 0.82cqw;
+  text-transform: none;
+}
+#otRows {
+  display: grid;
+  flex: 1;
+  grid-auto-rows: 1fr;
+  gap: 0.05cqw;
+  padding-top: 0.23cqw;
+}
+#otRows button {
+  position: relative;
+  width: 100%;
+  border-radius: 0.43cqw;
+  border: 1px solid transparent;
+  padding: 0 0.72cqw;
+  font-size: 1.125cqw;
+  font-weight: 475;
+  color: #c8d6e4;
+  font-variant-numeric: tabular-nums;
+}
+#otRows button:hover {
+  background: #112337;
+  color: white;
+}
+#otRows button[aria-pressed='true'] {
+  background: #12334988;
+  border-color: #447c93;
+  color: #fff;
+}
+#otRows button[aria-pressed='true']:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 19%;
+  height: 62%;
+  width: 0.18cqw;
+  border-radius: 0.25cqw;
+  background: var(--cyan);
+}
+#otRows button span:nth-child(2) {
+  font-weight: 565;
+  color: #f5f8ff;
+}
+#otRows button span:last-child {
+  font: 500 1.02cqw Plex;
+  letter-spacing: -0.04em;
+}
+#otRows .ot-bar {
+  position: relative;
+  margin: 0 1.34cqw;
+  height: 0.66cqw;
+  border-radius: 0.15cqw;
+  background: #13223590;
+}
+.ot-bar:before {
+  position: absolute;
+  content: '';
+  top: -65%;
+  height: 230%;
+  width: 1px;
+  background: #738ca6;
+  left: 50%;
+}
+.ot-bar i {
+  position: absolute;
+  height: 100%;
+  border-radius: 0.125cqw;
+  top: 0;
+}
+#mobile .read small {
+  color: #9cafc5;
+  font-size: 0.75em;
+}
+#mobile #mobileAnnual {
+  font-weight: 525;
+  color: #d0eefa;
+  margin: 0 0 6px;
+}
+#mobile #mobileLong {
+  color: #8de9ff;
+  background: #102536;
+  border-color: #2c5368;
+  width: 100%;
+  margin: 0.8em 0 0;
+}
+#stage.watch #mobileLong,
+#stage.watch #mobileAnnual {
+  display: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  #stage.outlook-active:not(.watch, .inMoments) #screen {
+    display: none;
+  }
+  #stage.outlook-active:not(.watch, .inMoments) {
+    height: auto;
+    min-height: 100svh;
+    width: 100%;
+    aspect-ratio: auto;
+    overflow: visible;
+  }
+  #outlook {
+    position: relative;
+    inset: auto;
+    padding: 3.7cqw 4cqw;
+    background: linear-gradient(#0a1729, #03070e);
+  }
+  #outlook .ot-phone {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 36px;
+    font-size: 4.9cqw;
+  }
+  #outlook .ot-phone button {
+    color: var(--cyan);
+    font-size: 3.65cqw;
+  }
+  .ot-tools {
+    display: block;
+    padding: 3cqw 0;
+  }
+  #otMetrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1cqw;
+  }
+  #outlook .ot-tools button {
+    font-size: 3.14cqw;
+    height: 9.7cqw;
+    border-radius: 1.7cqw;
+    padding: 0;
+  }
+  #outlook .ot-controls {
+    margin-top: 2.2cqw;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.35cqw;
+  }
+  #outlook .ot-controls button {
+    font-size: 3.5cqw;
+    height: 9cqw;
+  }
+  .ot-main {
+    display: block;
+    padding-top: 3.9cqw;
+  }
+  .ot-mono {
+    font-size: 2.85cqw;
+  }
+  #otSeries {
+    line-height: 4cqw;
+    font-size: 2.61cqw;
+  }
+  .ot-number {
+    gap: 2.2cqw;
+    margin: 0.9cqw 0;
+    line-height: 10.7cqw;
+  }
+  #otValue {
+    font-size: 8cqw;
+  }
+  #otDiff {
+    font-size: 3.9cqw;
+  }
+  #otBase {
+    font-size: 2.95cqw;
+  }
+  #otLegend {
+    gap: 4cqw;
+    font-size: 3.15cqw;
+    height: 5cqw;
+  }
+  #otLegend span {
+    gap: 1.1cqw;
+  }
+  #otLegend i {
+    width: 5cqw;
+    border-top-width: 0.42cqw;
+  }
+  #otPlot {
+    margin: 2.3cqw 0;
+    font-size: 19.5px;
+  }
+  .ot-summary {
+    padding-top: 2.4cqw;
+    gap: 0.88cqw;
+  }
+  #otTotal {
+    font-size: 4.2cqw;
+    line-height: 5.35cqw;
+  }
+  #otInsight {
+    font-size: 3.53cqw;
+    line-height: 4.65cqw;
+  }
+  .ot-comparison {
+    margin-top: 5cqw;
+  }
+  .ot-comparison:before {
+    display: none;
+  }
+  .ot-head,
+  #otRows button {
+    grid-template-columns: 32.6% 19% 26% 22.4%;
+  }
+  .ot-head {
+    height: 6.5cqw;
+  }
+  #otScale {
+    font-size: 2.29cqw;
+  }
+  #otRows button {
+    font-size: 3.32cqw;
+    min-height: max(39px, 10cqw);
+    border-radius: 1.2cqw;
+  }
+  #otRows button span:last-child {
+    font-size: 3.04cqw;
+  }
+  #otRows .ot-bar {
+    height: 1.58cqw;
+    margin: 0 1.8cqw;
+  }
+  #otRows button[aria-pressed='true']:before {
+    left: -0.7cqw;
+    width: 0.6cqw;
+  }
+  #stage.outlook-active:not(.watch, .inMoments)
+    #mobile
+    :is(.top, #mobileAnnual, #mreadout, #mobileLong, .mgrid, p) {
+    display: none;
+  }
+  #stage.outlook-active #mobile label {
+    margin-bottom: 1em;
+  }
+}

@@ -1,0 +1,204 @@
+<dialog id="mixer">
+  <div class="pad">
+    <div class="row">
+      <h2>Mix your own scenario</h2>
+      <button class="close" data-close aria-label="Close">×</button>
+    </div>
+    <p>Run the model here on your device. Each run uses the same 128,000 paths so you can compare changes.</p>
+    <fieldset id="settings">
+      <label class="field"
+        >Economy<select id="replay">
+          <option value="0">Base economy</option>
+          <option value="1">Dot-com shock · late 2000</option>
+          <option value="2">Financial crisis · 2008</option>
+          <option value="3">Pandemic shock · 2020</option>
+          <option value="4">Inflation shock · 2022</option>
+        </select></label
+      >
+      <label class="field"
+        >AI demand<select id="policy">
+          <option value="0">Base assumptions</option>
+          <option value="39">Hold training workload flat</option>
+          <option value="40">6× compression by 2030</option>
+          <option value="44">AI boom · no slowdown</option>
+          <option value="48">AI orders at 2026 pace*</option>
+          <option value="36">Flat share of paying firms</option>
+        </select></label
+      >
+      <label class="field"
+        ><span class="row">New grid capacity<output id="og"></output></span
+        ><input type="range" id="grid" min="-50" max="50" step="5" value="0"
+      /></label>
+      <label class="field"
+        ><span class="row">Flash output at all five suppliers<output id="os"></output></span
+        ><input type="range" id="supply" min="-12" max="12" step="1" value="0"
+      /></label>
+      <label class="field"
+        ><span class="row">Project borrowing rate<output id="or"></output></span
+        ><input type="range" id="rate" min="-2" max="5" step=".5" value="0"
+      /></label>
+    </fieldset>
+    <small
+      >*Before market shocks. Sliders apply every quarter. Rates change by percentage points (pp). A replay
+      adds two years of historical shocks starting in 2027.</small
+    >
+    <div class="progress"><i id="bar"></i></div>
+    <p id="status" role="status"></p>
+    <div class="row">
+      <button id="defaults" class="quiet">Reset inputs</button
+      ><button class="primary" id="run">Run simulation</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="notes">
+  <div class="pad">
+    <div class="row">
+      <h2>Akram’s Atlas · Method</h2>
+      <button class="close" aria-label="Close" data-close>×</button>
+    </div>
+    <p>
+      <a
+        href="https://github.com/aartoul/akram-atlas-world-economy-simulator"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Source and data on GitHub ↗</a
+      >
+    </p>
+    <p>
+      Each per-share value estimates what one split-adjusted SanDisk share was worth on December 12, 2026
+      under a set of assumptions. The calibration excludes the trading price and analysts’ share-price
+      targets. The share values are scenario estimates. The model does not predict future trading prices.
+    </p>
+    <h3>Long term</h3>
+    <p>
+      Press L to compare all scenarios in 2038. Select a row to see the path against its base. Pick a
+      different year on the chart or the timeline. Playback stops in 2038. Press Space to replay. The
+      per-share figure values the entire scenario as of 12 December 2026, so it stays fixed while the annual
+      figures move.
+    </p>
+    <p>
+      Five AI and grid presets keep the same 107 underlying economic indicators as the base case. Cloud
+      investment can still move regional growth. Compression and flat AI storage change flash demand after
+      investment decisions, leaving GDP unchanged. The crisis replays replace economic shocks for eight
+      quarters in 2027 and 2028. Their effects can persist after the shocks end.
+    </p>
+    <p>
+      World GDP is a derived real output index with 2026 set to 100. For each economic path, we use the
+      model’s annual real growth rate, the average of its four quarterly readings, then compound it year by
+      year. We average the resulting levels across economic paths. GDP growth shows the annual rate
+      separately. A return to the same rate can still leave a gap in output.
+    </p>
+    <p>
+      Differences use each scenario’s base in the selected year. Growth differences are in percentage points
+      (pp). Cash flow differences use nominal dollars so the comparison remains meaningful across zero.
+      Multi-year totals add undiscounted annual amounts. Each saved run uses 62,500 economies and 160 price
+      branches per economy. A custom run compares against its own 800-economy base.
+    </p>
+    <h3>Key moments</h3>
+    <p>
+      K opens the nine findings. Shift+K goes straight to the first question with the answers hidden. Choose a
+      finding to see its result, or select <b>Start with a question</b> to guess first. Space reveals the
+      answer. Left and right go to the previous and next moments. Use 1–9 to jump and 0 to return to the list.
+      Save PNG downloads the question or result on screen in a portrait layout. Press Escape to return to your
+      simulation.
+    </p>
+    <p>
+      These findings use fixed runs of the supplied model. They keep their own scenario and year even when you
+      change the dashboard. Each run uses 10 million paths. In addition to the seven regular presets, the
+      findings include replays of 2000, 2020, 2022 and a combined 2008 replay with the AI boom assumption.
+      Open any of these scenarios in the dashboard from its finding. Historical shocks play out in 2027–28
+      under the model’s assumptions. They do not recreate each period’s actual company results.
+    </p>
+    <p>
+      The distribution uses the same weights as the base run. Each economic path has equal weight. Within each
+      economy the 160 flash price variations receive different weights based on a 2028 price signal. The
+      histogram and percentiles summarize simulated present values.
+    </p>
+    <h3>Controls</h3>
+    <p>
+      Use F for full screen, H to hide or reveal the price, V to watch the film, and M to mix your own inputs.
+      The left and right arrows switch years. Space starts the timeline. The up and down arrows change views.
+      Press Escape to leave the film or return to the globe.
+    </p>
+    <h3>What runs when?</h3>
+    <p>
+      The seven quick buttons load saved runs of the supplied C++ model. Each uses seed 8112026, 62,500
+      economic paths and 160 price variations per path, for 10 million paths over 48 quarters. The price
+      branches have different weights. The other presets change one assumption at a time and use the same
+      draws as the base.
+    </p>
+    <p>
+      The custom mixer runs the same engine compiled to WebAssembly, using 800 economic paths and 160 price
+      variations. Its baseline uses those same 128,000 paths. There is sampling noise. Relative changes are
+      calculated against the matching base, never by adding individual test results.
+    </p>
+    <h3>From demand to value</h3>
+    <p>
+      The seven regions are economic groups, including a rest-of-world group. Cloud expansion here covers the
+      simulated spending on expansion at four operators. It is a company-wide proxy that can include non-AI
+      uses. The map connections illustrate trade links. The model projects cloud spending, available power, AI
+      workloads and flash orders. It starts with industry forecasts and simulates supply, contract pricing and
+      costs. Enterprise orders can be delayed or cancelled. All chart years are calendar years.
+    </p>
+    <p>
+      The value includes opening net funds and estimated near-term cash after buybacks, discounted 2027–38
+      cash flow and the remaining value after 2038, with a zero floor on equity in each path. The assumed
+      diluted share count is 1.208 billion. Rounding may affect totals. The full valuation has no independent
+      out-of-sample validation. Many runs reduce sampling noise but cannot fix a bad assumption.
+    </p>
+    <h3>Reading the globe</h3>
+    <p>
+      Animated routes represent the model’s fixed 2025 trade links. The arc endpoints are illustrative city
+      hubs. They are not observed shipments or individual transactions. The trade matrix uses EU27 external
+      trade as a proxy for the euro area. Each region’s growth is reconstructed from its simulated shock and
+      trend. The model represents the economy through aggregates. It does not simulate individual people or
+      banks.
+    </p>
+    <p>
+      Night lights from
+      <a
+        href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/"
+        target="_blank"
+        rel="noreferrer"
+        >NASA Earth Observatory, Black Marble 2016</a
+      >
+      are geographic context. Monetary figures are nominal USD. Each indicator shows the average standardized
+      reading for one quarter. Sector data use annual scenario averages.
+    </p>
+    <h3>Sources</h3>
+    <p>
+      This experiment uses the SanDisk AI demand and intrinsic value model dated 12 December 2026. Its saved
+      scenario averages and compiled WebAssembly engine are bundled with the app. These estimates depend on
+      the chosen assumptions.
+    </p>
+    <p>
+      <a
+        target="_blank"
+        rel="noreferrer"
+        href="https://investor.sandisk.com/news-releases/news-release-details/sandisk-reports-fiscal-first-quarter-2027-financial-results"
+        >SanDisk results and stock split</a
+      >
+      ·
+      <a
+        target="_blank"
+        rel="noreferrer"
+        href="https://www.sec.gov/Archives/edgar/data/2023554/000162828026068601/sndk-20261002.htm"
+        >Quarterly filing</a
+      >
+      ·
+      <a
+        target="_blank"
+        rel="noreferrer"
+        href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/"
+        >Natural Earth geography</a
+      >
+    </p>
+  </div>
+</dialog>
+<dialog id="momCalc" aria-labelledby="calcTitle">
+  <div class="calc-head">
+    <h2 id="calcTitle"></h2>
+    <button class="close" data-close aria-label="Close">×</button>
+  </div>
+  <div id="calcBody"></div>
+</dialog>

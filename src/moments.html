@@ -1,0 +1,63 @@
+<button id="momentLink" class="moment-open" aria-keyshortcuts="k" title="Key moments (K)">
+  <svg viewBox="0 0 22 22" width="20" height="20" aria-hidden="true">
+    <path
+      fill="currentColor"
+      d="M9 1 Q9 10 0 11 Q9 12 9 21 Q10 12 19 11 Q10 10 9 1 M18 0 Q18 4 14 4 Q18 4 18 8 Q18 4 22 4 Q18 4 18 0"
+    />
+  </svg>
+  Key moments
+</button>
+<button id="momentCue" tabindex="0"></button>
+<section id="moments" aria-label="Key moments from the simulation" hidden>
+  <header class="mom-top">
+    <button id="momIndex" title="All nine findings (0)">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <rect x="2" y="2" width="8" height="8" rx="1.5" />
+        <rect x="14" y="2" width="8" height="8" rx="1.5" />
+        <rect x="2" y="14" width="8" height="8" rx="1.5" />
+        <rect x="14" y="14" width="8" height="8" rx="1.5" /></svg
+      ><span>All moments</span>
+    </button>
+    <div class="mom-logo">Akram’s <span>Atlas</span></div>
+    <div id="momCounter"></div>
+    <div class="mom-space"></div>
+    <button id="momPlay">▶ Play all</button>
+    <button id="momExpand" aria-label="Full screen" title="Full screen (F)">
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" aria-hidden="true">
+        <path d="M3 9 V3 H9 M15 3 H21 V9 M3 15 V21 H9 M15 21 H21 V15" />
+      </svg>
+    </button>
+    <button id="momClose" title="Return to the simulator (Esc)" aria-label="Return to simulator">×</button>
+    <div id="momTimer"></div>
+  </header>
+  <div id="momIndexBody">
+    <div class="mom-head">
+      <div>
+        <h1>What the simulation found</h1>
+        <p>7 regions <b>·</b> 107 indicators <b>·</b> 10 million weighted paths per scenario</p>
+      </div>
+      <button class="mom-action" id="momStart">Start with a question <span>→</span></button>
+    </div>
+    <div id="momGrid"></div>
+    <footer class="mom-foot">
+      <span>SanDisk / 12 Dec 2026 / Model estimates</span
+      ><span>Choose a finding to see the numbers behind it.</span>
+    </footer>
+  </div>
+  <div id="momStage" hidden>
+    <div class="mom-scene">
+      <div id="momCopy" aria-live="polite"></div>
+      <div id="momVisual"></div>
+    </div>
+    <div class="mom-tools">
+      <button id="momPrev" title="Previous moment (←)" aria-label="Previous moment">←</button>
+      <button id="momReveal" class="mom-action" title="Show or hide the result (Space)"></button>
+      <button id="momNext" title="Next moment (→)">Next <span>→</span></button>
+      <div class="mom-space"></div>
+      <button id="momSave" title="Download this scene as a 4:5 image">Save PNG ↓</button>
+      <button id="momMath">How it works</button>
+      <button id="momExplore"></button>
+    </div>
+    <nav id="momRail" aria-label="Choose a moment"></nav>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+{
+  "name": "akram-atlas-world-economy-simulator",
+  "private": true,
+  "description": "Akram’s Atlas · World Economy Simulator",
+  "scripts": {
+    "test": "node tests/simulation.cjs && node tests/long-term.cjs && node tests/moments.cjs && node tests/links.cjs",
+    "build": "python3 build.py"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
